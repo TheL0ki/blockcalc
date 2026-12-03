@@ -5,7 +5,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron main.js",
-    "pack": "electron-builder --dir"
+    "pack": "electron-builder --dir",
+    "postinstall": "node scripts/patch-node-gyp-tar.js"
   },
   "build": {
     "appId": "at.loki-net.blockcalc",
@@ -19,5 +20,9 @@
   "devDependencies": {
     "electron": "^42.11.16",
     "electron-builder": "^26.15.3"
+  },
+  "overrides": {
+    "tar": "8.1.0",
+    "minimatch@>=7.0.0 <11.0.8": "11.0.10"
   }
 }
